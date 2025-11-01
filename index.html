@@ -1,0 +1,35 @@
+function createPhospholipideModel(containerId) {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / 400, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer();
+            renderer.setSize(window.innerWidth * 0.8, 400);
+            document.getElementById(containerId).appendChild(renderer.domElement);
+
+            const controls = new THREE.OrbitControls(camera, renderer.domElement);
+            camera.position.z = 5;
+
+            // Tête polaire (sphère bleue)
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.3), new THREE.MeshBasicMaterial({color: 0x0000ff}));
+            scene.add(head);
+
+            // Queues hydrophobes (cylindres jaunes)
+            for (let i = 0; i < 2; i++) {
+                const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.5), new THREE.MeshBasicMaterial({color: 0xffff00}));
+                tail.position.set((i - 0.5) * 0.4, -0.5, 0);
+                scene.add(tail);
+            }
+
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update();
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        // Initialiser les modèles
+        createTriglycerideModel('triglyceride-model');
+        createPhospholipideModel('phospholipide-model');
+    </script>
+</body>
+</html>
